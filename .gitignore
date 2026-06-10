@@ -1,55 +1,39 @@
-# Prerequisites
-*.d
+#include <stdio.h>
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
+struct Student {
+    int id;
+    char name[20];
+};
 
-# Linker output
-*.ilk
-*.map
-*.exp
+int main() {
+    struct Student s;
+    FILE *fp;
+    int ch;
 
-# Precompiled Headers
-*.gch
-*.pch
+    printf("1.Add\n2.Display\nEnter choice: ");
+    scanf("%d", &ch);
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+    if (ch == 1) {
+        fp = fopen("student.dat", "ab");
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
+        printf("Enter ID and Name: ");
+        scanf("%d %s", &s.id, s.name);
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+        fwrite(&s, sizeof(s), 1, fp);
+        fclose(fp);
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
+        printf("Record Added!");
+    }
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+    else if (ch == 2) {
+        fp = fopen("student.dat", "rb");
 
-# debug information files
-*.dwo
+        printf("\nID\tName\n");
+        while (fread(&s, sizeof(s), 1, fp))
+            printf("%d\t%s\n", s.id, s.name);
+
+        fclose(fp);
+    }
+
+    return 0;
+}
